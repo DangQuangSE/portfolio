@@ -49,16 +49,14 @@ button{font:inherit;color:inherit;cursor:pointer}
 
 .read{background:#fff;border-block:2px solid var(--ink)}
 .read .wrap{padding-block:80px}
-.words{font-size:clamp(1.6rem,4.1vw,3.3rem);line-height:1.32;font-weight:600;max-width:none;margin:0 0 40px}
+.words{font-size:clamp(1.6rem,4.1vw,3.3rem);line-height:1.32;font-weight:600;max-width:none;margin:0}
 .words span{transition:color .2s,background-color .2s;border-radius:6px;padding:0 .06em;margin:0 -.06em}
 .live .words span{color:#7484a6}
 .live .words .lit{color:var(--ink)}
 .live .words .now{color:var(--ink);background:var(--mark)}
-.player{display:flex;align-items:center;gap:24px}
-.player .btn{flex:none}
-.wave,.audio{display:flex;align-items:center;gap:3px;height:48px;flex:1;min-width:0;overflow:hidden}
-.wave i,.audio i{flex:1 1 0;max-width:8px;height:calc(var(--h)*1%);background:var(--line);border-radius:4px;transition:background-color .2s}
-.wave .on,.audio .on{background:var(--blue)}
+.audio{display:flex;align-items:center;gap:3px;height:48px;flex:1;min-width:0;overflow:hidden}
+.audio i{flex:1 1 0;max-width:8px;height:calc(var(--h)*1%);background:var(--line);border-radius:4px;transition:background-color .2s}
+.audio .on{background:var(--blue)}
 
 #experience{padding-block:112px 96px}
 .job{margin:20px 0 32px}
@@ -223,8 +221,6 @@ footer h2{font-size:1.6rem;margin-bottom:24px}
 @media (max-width:640px){
   .wrap{padding-inline:16px}
   nav{display:none}
-  .player{flex-wrap:wrap}
-  .wave{flex-basis:100%}
   .facts{grid-template-columns:1fr;gap:2px}
   .facts dd{margin-bottom:14px}
 }

@@ -66,67 +66,19 @@
   /* Read-along text */
   const box = $('words');
   const text = box.textContent.trim();
-  const starts = [];
   box.textContent = '';
   for (const m of text.matchAll(/\S+/g)) {
     const s = document.createElement('span');
     s.textContent = m[0];
-    starts.push(m.index);
     box.append(s, ' ');
   }
   const words = [...box.children];
-  const waveBars = bars($('wave'), 56);
   let shownWord = -2;
   const showWord = (n) => {
     if (n === shownWord) return;
     shownWord = n;
     words.forEach((w, i) => { w.classList.toggle('lit', i < n); w.classList.toggle('now', i === n); });
-    paint(waveBars, n / words.length);
   };
-  const listen = $('listen');
-  let speech = null;
-  const stopSpeech = () => {
-    if (!speech) return;
-    clearTimeout(speech.wait);
-    clearInterval(speech.tick);
-    speech = null;
-    speechSynthesis.cancel();
-    listen.textContent = 'Read it to me';
-    render();
-  };
-  if ('speechSynthesis' in window) {
-    listen.hidden = false;
-    listen.addEventListener('click', () => {
-      if (speech) { stopSpeech(); return; }
-      speechSynthesis.cancel();
-      const u = new SpeechSynthesisUtterance(text);
-      u.lang = 'en-US';
-      const mine = speech = { u, wait: 0, tick: 0 };
-      const isMine = () => speech === mine;
-      u.onstart = () => {
-        if (!isMine()) return;
-        // Some voices never report word positions: follow an average pace for those.
-        mine.wait = setTimeout(() => {
-          let i = 2;
-          mine.tick = setInterval(() => showWord(Math.min(i++, words.length - 1)), 360);
-        }, 900);
-      };
-      u.onboundary = (e) => {
-        if (!isMine() || (e.name && e.name !== 'word')) return;
-        clearTimeout(mine.wait);
-        clearInterval(mine.tick);
-        let i = starts.findIndex((s) => s > e.charIndex);
-        if (i < 0) i = starts.length;
-        showWord(i - 1);
-      };
-      u.onend = u.onerror = () => { if (isMine()) stopSpeech(); };
-      listen.textContent = 'Stop';
-      root.classList.add('live');
-      showWord(0);
-      speechSynthesis.speak(u);
-    });
-    addEventListener('pagehide', () => speechSynthesis.cancel());
-  }
 
   /* One question through the pipeline */
   const story = $('story'), card = $('card'), draft = $('draft'), stamp = $('stamp'), round = $('round');
@@ -266,16 +218,16 @@
   let frame = 0;
   function render() {
     frame = 0;
-    root.classList.toggle('live', fx || !!speech);
+    root.classList.toggle('live', fx);
     if (!fx) {
-      if (!speech) showWord(words.length);
+      showWord(words.length);
       showStory(1);
       steps.forEach((s) => s.classList.remove('on'));
       rows.forEach((r) => r.classList.remove('on'));
       titles.forEach((t) => t.style.removeProperty('--w'));
       return;
     }
-    if (!speech) showWord(Math.floor(progress($('read')) * 1.12 * words.length));
+    showWord(Math.floor(progress($('read')) * 1.12 * words.length));
     showStory(progress(story));
     if (travel) track.style.transform = `translate3d(${-progress(shots) * travel}px,0,0)`;
     for (const t of titles) {
