@@ -227,7 +227,10 @@
       titles.forEach((t) => t.style.removeProperty('--w'));
       return;
     }
-    showWord(Math.floor(progress($('read')) * 1.12 * words.length));
+    // The text lights up while it rises from the lower edge of the window to just past the middle.
+    const area = box.getBoundingClientRect();
+    const from = innerHeight * 0.88, to = innerHeight * 0.62 - area.height;
+    showWord(Math.floor(clamp((from - area.top) / (from - to)) * 1.05 * words.length));
     showStory(progress(story));
     if (travel) track.style.transform = `translate3d(${-progress(shots) * travel}px,0,0)`;
     for (const t of titles) {
