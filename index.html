@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ngo Dang Quang – Fullstack Developer</title>
+<meta name="description" content="Fullstack Developer working with Spring Boot, Next.js and AI integration. Selected projects: PTE Org and SportPro.">
+<meta property="og:title" content="Ngo Dang Quang – Fullstack Developer">
+<meta property="og:description" content="Spring Boot, Next.js and AI integration. Scroll through an AI question pipeline and print your name on a shirt.">
+<link rel="preload" href="assets/anybody.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script src="app.js" defer></script>
+</head>
+<body>
+<header class="bar">
+  <div class="wrap">
+    <a class="brand" href="#top">Ngo Dang Quang</a>
+    <nav aria-label="Main">
+      <a href="#experience">Experience</a>
+      <a href="#projects">Projects</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <button id="quick" type="button" aria-pressed="false" title="Turn off the scroll effects and show everything at once">Quick read</button>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero wrap">
+    <h1 class="big" aria-label="Ngo Dang Quang"><span>Ngo</span><span>Dang</span><span>Quang</span></h1>
+    <img class="photo" src="assets/avatar.jpg" width="560" height="640" alt="Portrait of Ngo Dang Quang">
+    <div class="under">
+      <p class="role">Fullstack Developer in Ho Chi Minh City, looking for an Intern or Fresher position.</p>
+      <div class="actions">
+        <a class="btn main" href="assets/CV_Fullstack_NgoDangQuang.pdf" download>Download Fullstack CV</a>
+        <a class="btn" href="assets/CV_Java_Backend_NgoDangQuang.pdf" download>Java Backend CV</a>
+        <a class="btn" href="https://github.com/DangQuangSE">GitHub</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="read" id="read">
+    <div class="pin">
+      <div class="wrap">
+        <p class="words" id="words">I build web platforms from the database to the screen. I spent five months at FPT Software, put two platforms into production, and led a team of four on a system that writes exam questions with AI.</p>
+        <div class="player">
+          <button id="listen" class="btn main" type="button" hidden>Read it to me</button>
+          <div class="wave" id="wave" aria-hidden="true"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="experience" class="wrap">
+    <h2 class="big" data-stretch="150">Experience</h2>
+    <p class="job"><b>Frontend Developer Intern (Angular), FPT Software</b><br>Ho Chi Minh City, 09/2025 – 01/2026</p>
+    <ul class="rows" id="rows">
+      <li><h3><span>Client features</span></h3><p>Developed Angular/TypeScript features for a Japanese client's internal document and request management system.</p></li>
+      <li><h3><span>File processing</span></h3><p>Built file-processing features and integrated them with backend REST APIs.</p></li>
+      <li><h3><span>Request workflows</span></h3><p>Implemented the screens a request goes through, from submission and approval to status tracking.</p></li>
+      <li><h3><span>Production fixes</span></h3><p>Fixed UI and business-logic bugs through Jira and GitLab merge requests. My contributions were released to production.</p></li>
+    </ul>
+  </section>
+
+  <article class="pte" id="projects">
+    <div class="wrap intro">
+      <h2 class="big" data-stretch="150">PTE Org</h2>
+      <p class="job"><b>Team Leader, team of 4</b><br>07/2026 – 12/2026</p>
+      <p class="lead">A platform for language centers to run PTE mock exams, practice, scoring and reporting. My team delivered 3 production web apps and a Flutter exam app on one Spring Boot backend.</p>
+      <div class="actions">
+        <a class="btn main" href="https://drive.google.com/drive/folders/1I8-rPUlea1zwuALWdti8w8V3Fe9siEsK">Watch demo videos</a>
+        <a class="btn" href="https://github.com/pte-org">Source code</a>
+      </div>
+    </div>
+
+    <section class="story" id="story" aria-labelledby="story-title">
+      <div class="pin">
+        <div class="wrap stage">
+          <div>
+            <h3 id="story-title">Follow one question through the AI pipeline</h3>
+            <ol class="steps" id="steps">
+              <li><button type="button">Write</button><div class="more"><p>An LLM drafts the question from a brief: one of 22 PTE task types, a CEFR level and an optional topic.</p><ul><li>It also gets a list of topics to avoid.</li><li>If the main AI provider fails, a backup provider can answer.</li></ul></div></li>
+              <li><button type="button">Check</button><div class="more"><p>Plain code tests the draft before any more AI is used.</p><ul><li>Each task type has its own rules, such as how long an answer can be.</li><li>A hash of the text catches questions that already exist.</li><li>A broken draft goes back to the writer with the reason.</li></ul></div></li>
+              <li><button type="button">Review</button><div class="more"><p>A second LLM role judges the draft without seeing the writer's prompt.</p><ul><li>It works through a checklist, from level fit to safety.</li><li>This draft gives away its own answer, so it is sent back.</li></ul></div></li>
+              <li><button type="button">Rewrite</button><div class="more"><p>The feedback goes to the writer, and the new draft goes through every check again.</p><ul><li>Each question has a limit on AI calls.</li><li>If the last draft is still refused, it is kept with the reviewer's notes for a person.</li></ul></div></li>
+              <li><button type="button">Add media</button><div class="more"><p>Audio and images are made only after the text passes, so nothing is recorded for a draft that will change.</p><ul><li>Kokoro TTS reads the text, alternating US and UK voices.</li><li>The length must fit the task: 2 to 8 seconds for this one.</li></ul></div></li>
+              <li><button type="button">Save</button><div class="more"><p>The question waits as a draft for an admin.</p><ul><li>It keeps a record of the AI models that answered.</li><li>Finished steps are kept, so a paused job continues where it stopped.</li></ul></div></li>
+            </ol>
+          </div>
+          <div class="cardbox" aria-hidden="true">
+            <div class="card" id="card">
+              <div class="cardtop"><span>Answer Short Question</span><span id="round">Round 2</span></div>
+              <p class="draft" id="draft">What do we call a person who looks after your teeth?</p>
+              <div class="answer"><span>Answer: dentist</span><span class="stamp" id="stamp">Accepted</span></div>
+              <div class="panel" id="panel"><h4>Saved</h4><dl><dt>Status</dt><dd>Draft, waiting for an admin</dd></dl></div>
+              <div class="audio" id="audio"></div>
+            </div>
+            <p class="note">Illustrative example</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="shots" id="shots" aria-label="Screenshots of the four apps">
+      <div class="pin">
+        <h3 class="wrap">One backend, four apps</h3>
+        <div class="track" id="track">
+          <figure><a href="assets/pte-ai.jpg"><img src="assets/pte-ai.jpg" width="1600" height="1000" alt="Admin page listing AI question generation jobs with their status, level and token usage"></a><figcaption><b>Admin web</b> AI question jobs and token usage</figcaption></figure>
+          <figure><a href="assets/pte-generate.jpg"><img src="assets/pte-generate.jpg" width="1600" height="1000" alt="Dialog for choosing how many questions to generate per task type and level"></a><figcaption><b>Admin web</b> Setting up a batch of questions</figcaption></figure>
+          <figure><a href="assets/pte-host.jpg"><img src="assets/pte-host.jpg" width="1600" height="1000" alt="Language center dashboard with learners, sessions and seat usage"></a><figcaption><b>Language center web</b> Dashboard</figcaption></figure>
+          <figure><a href="assets/pte-practice.jpg"><img src="assets/pte-practice.jpg" width="1600" height="1000" alt="Student practice home with speaking and writing tasks"></a><figcaption><b>Practice web</b> Student home</figcaption></figure>
+          <figure><a href="assets/pte-app.jpg"><img src="assets/pte-app.jpg" width="1600" height="900" alt="Describe Image question with a chart and an audio recorder"></a><figcaption><b>Flutter exam app</b> Describe Image</figcaption></figure>
+        </div>
+      </div>
+    </section>
+
+    <div class="wrap outro">
+      <div>
+        <h3>What I worked on</h3>
+        <ul>
+          <li>Spring Boot REST APIs and Next.js interfaces for the question bank, exam sessions, scoring and PayOS billing.</li>
+          <li>The AI question pipeline, with duplicate detection and backup AI providers.</li>
+          <li>Rubric-based scoring that combines LLMs and Azure Speech for writing and speaking answers.</li>
+          <li>An AI-assisted workflow with Claude Code and Codex for planning, coding, testing and review under shared standards.</li>
+          <li>Deployment to Oracle Cloud with Docker, Nginx and GitHub Actions.</li>
+        </ul>
+      </div>
+      <dl class="facts">
+        <dt>Built with</dt><dd>Java 21, Spring Boot, PostgreSQL, Redis, RabbitMQ, Next.js, TypeScript, Flutter, Azure Speech, Docker</dd>
+        <dt>Live sites</dt><dd><a href="https://pte-tenant.duckdns.org/">Language center</a>, <a href="https://pte-vendor.duckdns.org/">Admin</a>, <a href="https://pte-practice.duckdns.org/">Practice</a><br>Most pages need an account.</dd>
+      </dl>
+    </div>
+  </article>
+
+  <article class="sport" id="sportpro">
+    <div class="wrap">
+      <h2 class="big" data-stretch="150">SportPro</h2>
+      <p class="job"><b>Solo project</b><br>02/2026 – 07/2026</p>
+      <div class="try">
+        <div>
+          <p class="lead">A sportswear store where customers put their own text, logos and print designs on apparel before ordering. Try it with your company name.</p>
+          <form class="maker" id="maker">
+            <label for="print">Text on the shirt</label>
+            <input id="print" type="text" maxlength="16" value="Your team" autocomplete="off" spellcheck="false">
+            <fieldset>
+              <legend>Shirt color</legend>
+              <label><input type="radio" name="c" value="#ffffff|#0d1b3e" checked><i style="background:#ffffff"></i>White</label>
+              <label><input type="radio" name="c" value="#0d1b3e|#ffffff"><i style="background:#0d1b3e"></i>Navy</label>
+              <label><input type="radio" name="c" value="#c4242b|#ffffff"><i style="background:#c4242b"></i>Red</label>
+              <label><input type="radio" name="c" value="#0b6b4b|#ffe14d"><i style="background:#0b6b4b"></i>Green</label>
+            </fieldset>
+          </form>
+          <p class="small">This is a small demo made for this page. The full design tool is on the live site.</p>
+          <div class="actions">
+            <a class="btn main" href="https://www.dongphucquangvinh.com/">Visit the live site</a>
+            <a class="btn" href="https://github.com/DangQuangSE/sport_pro_be">Backend code</a>
+            <a class="btn" href="https://github.com/DangQuangSE/sport_pro_fe">Frontend code</a>
+          </div>
+        </div>
+        <div class="hang" id="hang">
+          <svg id="shirt" viewBox="0 0 400 420" role="img" aria-label="Preview of the shirt with your text">
+            <path id="cloth" fill="#fff" stroke="#0d1b3e" stroke-width="3" stroke-linejoin="round" d="M140 28 C158 62 242 62 260 28 L312 46 L386 128 L330 176 L304 150 L304 392 Q200 408 96 392 L96 150 L70 176 L14 128 L88 46 Z"/>
+            <path fill="none" stroke="#0d1b3e" stroke-opacity=".35" stroke-width="3" d="M128 32 C150 78 250 78 272 32 M96 150 L104 104 M304 150 L296 104"/>
+            <text id="ink" x="200" y="205" text-anchor="middle" fill="#0d1b3e">YOUR TEAM</text>
+          </svg>
+        </div>
+      </div>
+      <div class="outro">
+        <ul>
+          <li>Built the whole platform: Spring Boot APIs, a Next.js storefront and an admin dashboard for products, cart and orders.</li>
+          <li>Built the design tool and the APIs that save designs and attach them to orders.</li>
+          <li>Deployed the backend to Oracle Cloud with Docker and the frontend to Vercel, with the domain on Cloudflare.</li>
+          <li>Created a reusable <a href="#skills-repo">AI-assisted development skillset</a> along the way.</li>
+        </ul>
+        <figure><a href="assets/sportpro.jpg"><img loading="lazy" src="assets/sportpro.jpg" width="1600" height="800" alt="SportPro storefront home page in Vietnamese"></a><figcaption>Storefront home page</figcaption></figure>
+      </div>
+    </div>
+  </article>
+
+  <article class="kit" id="skills-repo">
+    <div class="wrap">
+      <h2 class="big" data-stretch="125">Team Development<br>Skills</h2>
+      <p class="job"><b>Creator and maintainer</b><br>06/2026 – 10/2026</p>
+      <div class="kitgrid">
+        <div>
+          <p class="lead">A public collection of 41 skills that make AI coding agents work like a development team, from requirements to review. It runs in Claude Code, Codex and Cursor.</p>
+          <p>The main idea is separation: the agent that writes the code is not the one that tests or approves it.</p>
+          <div class="actions">
+            <a class="btn main" href="https://github.com/DangQuangSE/team-development-skills">View on GitHub</a>
+          </div>
+        </div>
+        <div class="term">
+          <div class="cmds" id="cmds" role="group" aria-label="Pick a command to see what it does"></div>
+          <div class="out" id="out" aria-live="polite">
+            <section data-cmd="/cl:srs-flow"><p class="prompt">/cl:srs-flow</p><p>Turns a rough idea into a requirements document.</p><ul><li>Asks questions until the scope is clear</li><li>Writes a spec, then plans each section</li><li>Generates the document in IEEE 830 format</li><li>Runs a validator and reports what is missing</li></ul></section>
+            <section data-cmd="/team"><p class="prompt">/team</p><p>Runs seven AI roles in order, like a small software team.</p><ul><li>Business analyst, tech lead, project manager</li><li>Backend and frontend developers</li><li>Tester, then QA/QC sign-off</li><li>Each role reads what the earlier ones wrote</li></ul></section>
+            <section data-cmd="/ck:plan"><p class="prompt">/ck:plan</p><p>Splits a feature into phases before any code is written.</p><ul><li>Questions the scope first</li><li>Gives each phase its own design rules</li><li>Hard mode adds research and a critical review</li></ul></section>
+            <section data-cmd="/ck:cook"><p class="prompt">/ck:cook</p><p>Builds the plan one phase at a time.</p><ul><li>Writes the code and checks that it compiles</li><li>Never writes its own tests</li><li>Leaves quality review to a separate skill</li></ul></section>
+            <section data-cmd="/ck:quality"><p class="prompt">/ck:quality</p><p>Audits the architecture without touching the code.</p><ul><li>Checks boundaries, ownership and maintainability</li><li>Returns findings and a verdict</li><li>Can hold a phase until it is approved</li></ul></section>
+            <section data-cmd="/ck:test"><p class="prompt">/ck:test</p><p>Writes and runs the tests.</p><ul><li>Covers unit, integration and end-to-end tests</li><li>Supports test-first development</li><li>Never edits production code</li></ul></section>
+          </div>
+        </div>
+      </div>
+      <div class="fixbox">
+        <div>
+          <h3>Fixed by an engineer at Microsoft</h3>
+          <p>Thejesh, whose GitHub profile lists Software Engineer at Microsoft, found that some of my commands disappeared in newer versions of GitHub Copilot CLI. They explained the cause, sent the fix, and I merged it in August 2026.</p>
+          <p><a href="https://github.com/DangQuangSE/team-development-skills/pull/4">Read the pull request</a></p>
+        </div>
+        <div class="diff" role="group" aria-label="The change in the pull request">
+          <p class="del">- argument-hint: [foo]</p>
+          <p class="add">+ argument-hint: "[foo]"</p>
+          <p class="why">Without quotes, YAML reads the value as a list instead of text, so the command was skipped.</p>
+        </div>
+      </div>
+    </div>
+  </article>
+
+  <section id="background" class="wrap two">
+    <div>
+      <h2 class="big mid">Skills</h2>
+      <dl class="facts">
+        <dt>Backend</dt><dd>Java, Spring Boot, Spring Security, JWT, REST API, RabbitMQ</dd>
+        <dt>Frontend</dt><dd>Angular, ReactJS, Next.js, TypeScript, HTML/CSS</dd>
+        <dt>Database</dt><dd>PostgreSQL, MySQL, SQL Server, MongoDB, Redis</dd>
+        <dt>AI</dt><dd>LLM API integration, prompt engineering, Claude Code, Codex</dd>
+        <dt>DevOps</dt><dd>Docker, Git, GitHub Actions, Oracle Cloud, Vercel, Cloudflare</dd>
+      </dl>
+    </div>
+    <div>
+      <h2 class="big mid">Education</h2>
+      <p><b>FPT University</b>, Software Engineering, 2022 – 2026<br>GPA 8.5/10. Degree expected early 2027.<br>English: TOEIC 700</p>
+      <ul>
+        <li>Top 100 Excellent Students Award (2026)</li>
+        <li>Good Scientific Research Award (2026)</li>
+        <li>Excellent Student Award (2024)</li>
+        <li>Good Student Award (2023, 2025)</li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<footer id="contact">
+  <div class="wrap">
+    <h2>Contact</h2>
+    <a class="reach" href="mailto:dangquang.works@gmail.com">dangquang.works@gmail.com</a>
+    <a class="reach" href="tel:+84337785733">0337 785 733</a>
+    <a class="reach" href="https://github.com/DangQuangSE">github.com/DangQuangSE</a>
+  </div>
+</footer>
+</body>
+</html>
